@@ -1,0 +1,137 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 5: Luxury & Premium (Adapted for Social Directory)",
+  "colors": {
+    "primary": "#6366f1",
+    "secondary": "#ec4899",
+    "accent": "#f59e0b",
+    "success": "#10b981",
+    "danger": "#ef4444",
+    "background": {
+      "primary": "#0f0f0f",
+      "secondary": "#1a1a1a",
+      "card": "#242424",
+      "hover": "#2a2a2a"
+    },
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#a1a1aa",
+      "muted": "#71717a"
+    },
+    "border": "#333333",
+    "story_ring_gradient": "bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1]"
+  },
+  "typography": {
+    "primary_font": "Outfit",
+    "secondary_font": "Manrope",
+    "font_setup": "Import Outfit and Manrope from Google Fonts. Use Outfit for all Headings, and Manrope for body text. This replaces the generic 'Inter' with a more distinctive, modern, and premium geometric sans-serif that fits a high-end local directory.",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base font-normal leading-relaxed",
+      "small": "text-sm font-medium",
+      "tiny": "text-xs font-medium tracking-wide uppercase"
+    }
+  },
+  "layout": {
+    "desktop": {
+      "structure": "3-column layout",
+      "left_sidebar": "w-[280px] sticky top-0 h-screen border-r border-[#333333] bg-[#1a1a1a] p-6 hidden lg:flex flex-col",
+      "center_feed": "flex-1 max-w-[680px] mx-auto w-full pb-24 lg:pb-8 pt-6 px-4 sm:px-6 flex flex-col gap-8",
+      "right_sidebar": "w-[320px] sticky top-0 h-screen border-l border-[#333333] bg-[#1a1a1a] p-6 hidden xl:flex flex-col gap-8"
+    },
+    "mobile": {
+      "bottom_nav": "fixed bottom-0 w-full border-t border-[#333333] bg-[#1a1a1a]/90 backdrop-blur-xl pb-safe h-16 flex justify-around items-center z-50 lg:hidden",
+      "floating_action": "absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-gradient-to-r from-[#6366f1] to-[#ec4899] flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.4)]"
+    },
+    "spacing": "Use generous padding. Cards should use p-6. Modals should use p-8.",
+    "border_radius": "8px for inputs, 12px for small cards/images, 16px for main business cards, 24px for modals, 9999px for pills/avatars."
+  },
+  "surfaces_and_textures": {
+    "modals": "Crystal Glassmorphism. bg-[#1a1a1a]/80 backdrop-blur-[8px] border border-[#333333]/50 shadow-2xl.",
+    "cards": "Solid Card bg-[#242424] with subtle 1px border border-[#333333]. On hover: border-[#6366f1]/50 bg-[#2a2a2a] transition-all duration-300.",
+    "overlays": "bg-black/60 backdrop-blur-sm for modal underlays."
+  },
+  "motion": {
+    "feed_stagger": "Fade-in-up animation on business cards. Initial: { opacity: 0, y: 20 }, Animate: { opacity: 1, y: 0 }. Stagger children by 0.1s.",
+    "like_interaction": "Heart icon scale pulse on click (scale up 1.3x then back to 1x with spring).",
+    "stories_ring": "Gradient ring scale and rotate slowly. Hover state scales avatar slightly.",
+    "modals": "Scale-in animation (0.95 to 1, opacity 0 to 1) with custom bezier curve.",
+    "toast": "Slide-in from bottom right. Use sonner library."
+  },
+  "components_instructions": {
+    "buttons": "Primary buttons: bg-[#6366f1] hover:bg-[#4f46e5] text-white rounded-xl font-medium transition-all duration-200. Avoid generic blue.",
+    "inputs": "bg-[#1a1a1a] border-[#333333] focus:border-[#6366f1] focus:ring-1 focus:ring-[#6366f1] rounded-lg text-white placeholder-[#71717a].",
+    "stories_bar": "Horizontal scrollable row of rounded avatars. Unread stories have a 2px padding ring of 'story_ring_gradient'.",
+    "business_card": "Header (Avatar, Name, Category), Image Gallery/Carousel, Action Bar (Like, Bookmark, Share), Details (Location, Description, Rating).",
+    "testing": "CRITICAL: Add data-testid attributes to all interactive elements (e.g., data-testid='like-button', data-testid='business-card-1')."
+  },
+  "libraries": {
+    "icons": "lucide-react (ensure 1.5px stroke width for premium feel)",
+    "animations": "framer-motion for layout animations, dialog transitions, and micro-interactions.",
+    "ui_components": "shadcn/ui (customized heavily for the dark theme and radius constraints), sonner for toasts."
+  },
+  "media": {
+    "business_images": [
+      {
+        "url": "https://images.pexels.com/photos/11871774/pexels-photo-11871774.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Hardware / Tools",
+        "description": "Hardware store scene"
+      },
+      {
+        "url": "https://images.pexels.com/photos/20077008/pexels-photo-20077008.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Hardware / Tools",
+        "description": "Tools collection"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7535062/pexels-photo-7535062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Furniture",
+        "description": "Modern furniture showroom"
+      },
+      {
+        "url": "https://images.pexels.com/photos/6969830/pexels-photo-6969830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Furniture",
+        "description": "Contemporary living room showroom"
+      },
+      {
+        "url": "https://images.pexels.com/photos/34462180/pexels-photo-34462180.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Paints",
+        "description": "Paint cans collection"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1742134131017-44d377a611b1",
+        "category": "Sanitary",
+        "description": "Modern bathroom"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7867332/pexels-photo-7867332.jpeg",
+        "category": "Electrical",
+        "description": "Electrical equipment"
+      }
+    ],
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1753161618091-b4cf35b9aa99",
+        "category": "Avatar",
+        "description": "Female business owner"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1484863137850-59afcfe05386",
+        "category": "Avatar",
+        "description": "Female business owner sitting"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36729739/pexels-photo-36729739.jpeg",
+        "category": "Avatar",
+        "description": "Male cafe owner"
+      },
+      {
+        "url": "https://images.pexels.com/photos/5920775/pexels-photo-5920775.jpeg",
+        "category": "Avatar",
+        "description": "Male waiter"
+      }
+    ]
+  }
+}
