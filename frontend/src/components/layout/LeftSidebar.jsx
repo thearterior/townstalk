@@ -6,14 +6,16 @@ const NAV = [
   { key: "explore", label: "Explore", icon: Compass },
   { key: "categories", label: "Categories", icon: LayoutGrid },
   { key: "market", label: "Local Market", icon: ShoppingBag },
-  { key: "services", label: "Services", icon: Briefcase },
+  { key: "my-businesses", label: "My Listings", icon: Briefcase },
+  { key: "bookmarks", label: "Bookmarks", icon: MessageCircle },
   { key: "community", label: "Community", icon: Users },
   { key: "messages", label: "Messages", icon: MessageCircle, badge: 3 },
+  { key: "profile", label: "Profile", icon: Users },
 ];
 
 const CATEGORY_ICONS = { Wrench, Sofa, ShowerHead, Palette, Car, Square, Pencil, Zap };
 
-export default function LeftSidebar({ onAdd, onPost, onSearch, onLogin, onCategoryClick }) {
+export default function LeftSidebar({ onAdd, onPost, onSearch, onLogin, onCategoryClick, view, onNav }) {
   const { user, login, logout } = useAuth();
   return (
     <aside className="w-[280px] sticky top-0 h-screen border-r border-[#333333] bg-[#0f0f0f] px-5 py-6 hidden lg:flex flex-col" data-testid="left-sidebar">
@@ -28,13 +30,14 @@ export default function LeftSidebar({ onAdd, onPost, onSearch, onLogin, onCatego
       </div>
 
       <nav className="flex-1 flex flex-col gap-1">
-        {NAV.map((n, i) => {
+        {NAV.map((n) => {
           const Icon = n.icon;
-          const active = i === 0;
+          const active = view === n.key;
           return (
             <button
               key={n.key}
               data-testid={`nav-${n.key}`}
+              onClick={() => onNav && onNav(n.key)}
               className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${active ? "bg-[#1a1a1a] text-white" : "text-[#a1a1aa] hover:text-white hover:bg-[#1a1a1a]"}`}
             >
               {active && <span className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-[#ec4899] to-[#6366f1]" />}

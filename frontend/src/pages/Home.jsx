@@ -15,6 +15,7 @@ import AddBusinessModal from "@/components/business/AddBusinessModal";
 import PostRequirementModal from "@/components/business/PostRequirementModal";
 import SearchModal from "@/components/layout/SearchModal";
 import LoginGate from "@/components/layout/LoginGate";
+import { MessagesView, BookmarksView, MyBusinessesView, RequirementsView, ProfileView, CommunityView } from "@/components/views/AllViews";
 
 export default function Home() {
   const { user } = useAuth();
@@ -28,6 +29,7 @@ export default function Home() {
   const [showPost, setShowPost] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [view, setView] = useState("home");
 
   const load = async () => {
     setLoading(true);
@@ -71,6 +73,8 @@ export default function Home() {
         onSearch={() => setShowSearch(true)}
         onLogin={() => setShowLogin(true)}
         onCategoryClick={(c) => setCategory(c)}
+        view={view}
+        onNav={(k) => setView(k)}
       />
 
       <main className="flex-1 max-w-[680px] mx-auto w-full pb-24 lg:pb-8 pt-6 px-4 sm:px-6 flex flex-col gap-6" data-testid="main-feed">
@@ -90,39 +94,55 @@ export default function Home() {
 
         <StoriesBar onSelect={(s) => setCategory(s)} />
         <CreatePostCard onClick={() => setShowSearch(true)} onAdd={requireAuth(() => setShowAdd(true))} />
-        <FilterChips active={filter} onChange={setFilter} category={category} onClearCategory={() => setCategory(null)} />
 
-        {loading ? (
-          <div className="flex flex-col items-center py-20 gap-4">
-            <div className="w-12 h-12 border-2 border-[#6366f1] border-t-transparent rounded-full animate-spin" />
-            <p className="text-[#a1a1aa] text-sm">Loading businesses across Tricity...</p>
-          </div>
-        ) : businesses.length === 0 ? (
-          <div className="text-center py-20 text-[#a1a1aa]">
-            <i className="fa fa-store text-4xl mb-4 opacity-40" />
-            <p>No businesses match these filters.</p>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-6">
-            <AnimatePresence>
-              {businesses.map((b, i) => (
-                <motion.div
-                  key={b.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.4) }}
-                >
-                  <BusinessCard
-                    business={b}
-                    onOpen={() => setSelected(b)}
-                    requireAuth={(fn) => () => { if (!user) { setShowLogin(true); return; } fn(); }}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        )}
+        {view === "home" || view === "explore" || view === "categories" ? (
+          <>
+            <FilterChips active={filter} onChange={setFilter} category={category} onClearCategory={() => setCategory(null)} />
+            {loading ? (
+              <div className="flex flex-col items-center py-20 gap-4">
+                <div className="w-12 h-12 border-2 border-[#6366f1] border-t-transparent rounded-full animate-spin" />
+                <p className="text-[#a1a1aa] text-sm">Loading businesses across Tricity...</p>
+              </div>
+            ) : businesses.length === 0 ? (
+              <div className="text-center py-20 text-[#a1a1aa]">
+                <i className="fa fa-store text-4xl mb-4 opacity-40" />
+                <p>No businesses match these filters.</p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-6">
+                <AnimatePresence>
+                  {businesses.map((b, i) => (
+                    <motion.div
+                      key={b.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.4) }}
+                    >
+                      <BusinessCard
+                        business={b}
+                        onOpen={() => setSelected(b)}
+                        requireAuth={(fn) => () => { if (!user) { setShowLogin(true); return; } fn(); }}
+                      />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </div>
+            )}
+          </>
+        ) : view === "messages" ? (
+          <MessagesView />
+        ) : view === "bookmarks" ? (
+          <BookmarksView onOpen={(b) => setSelected(b)} />
+        ) : view === "my-businesses" ? (
+          <MyBusinessesView onAdd={requireAuth(() => setShowAdd(true))} onOpen={(b) => setSelected(b)} />
+        ) : view === "market" ? (
+          <RequirementsView onPost={requireAuth(() => setShowPost(true))} />
+        ) : view === "community" ? (
+          <CommunityView />
+        ) : view === "profile" ? (
+          <ProfileView />
+        ) : null}
       </main>
 
       <RightSidebar city={city} onCityChange={setCity} onCategoryClick={(c) => setCategory(c)} />
@@ -131,6 +151,8 @@ export default function Home() {
         onAdd={requireAuth(() => setShowAdd(true))}
         onSearch={() => setShowSearch(true)}
         onLogin={() => setShowLogin(true)}
+        view={view}
+        onNav={(k) => setView(k)}
       />
 
       <BusinessDetailModal
