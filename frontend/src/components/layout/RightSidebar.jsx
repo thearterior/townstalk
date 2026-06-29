@@ -6,10 +6,10 @@ import { api } from "@/lib/api";
 const ICONS = { Wrench, Sofa, ShowerHead, Palette, Car, Square, Pencil, Zap };
 
 const QUICK_SERVICES = [
-  { label: "Driving License", icon: FileCheck, color: "from-[#6366f1] to-[#8b5cf6]" },
-  { label: "Marriage Certificate", icon: Heart, color: "from-[#ec4899] to-[#f43f5e]" },
-  { label: "Document Support", icon: Briefcase, color: "from-[#f59e0b] to-[#ef4444]" },
-  { label: "Trades License", icon: Hammer, color: "from-[#10b981] to-[#06b6d4]" },
+  { label: "Driving License", icon: FileCheck, color: "bg-[#dc2626]" },
+  { label: "Marriage Certificate", icon: Heart, color: "bg-[#dc2626]" },
+  { label: "Document Support", icon: Briefcase, color: "bg-[#dc2626]" },
+  { label: "Trades License", icon: Hammer, color: "bg-black" },
 ];
 
 const GROUPS = [
@@ -36,7 +36,7 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
           <PopoverTrigger asChild>
             <button data-testid="location-selector-btn" className="w-full flex items-center justify-between p-3 bg-[#fafafa] border border-black hover:border-[#dc2626] rounded-none transition-all">
               <span className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#ec4899]" />
+                <MapPin className="w-4 h-4 text-[#dc2626]" />
                 <span className="font-semibold">{city === "all" ? "All Tricity" : city}</span>
               </span>
               <ChevronDown className="w-4 h-4 text-[#737373]" />
@@ -79,7 +79,7 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
                 onClick={() => onCategoryClick(c.name)}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fafafa] border border-black hover:border-[#dc2626] text-xs font-medium transition-all"
               >
-                <Icon className="w-3.5 h-3.5 text-[#f59e0b]" />
+                <Icon className="w-3.5 h-3.5 text-[#dc2626]" />
                 {c.name}
               </button>
             );

@@ -1,0 +1,45 @@
+{
+  "summary": "Smoke-tested Town's Talk Swiss UI build. All 8 seeded businesses returned; filters (verified=7, trending=3, new=3) work; city=Chandigarh returns 3; q=hardware returns Sharma Hardware; /api/businesses/{id}, /api/stories (8), /api/categories (8), /api/locations (Chandigarh/Mohali/Panchkula), /api/reviews?business_id=<Sharma> (4) all OK. Seeded test user+session via mongosh; auth flow works (auth/me, POST /location, GET /nearby returns distance_km=0.1 for nearby seeded user). Frontend loads with white bg, Caveat logo font, sharp borders, red accents, 8 category chips, Nearby/Community views render, search modal opens via '/', trending filter works.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "GET /api/businesses returns 8 seeded businesses",
+    "GET /api/businesses?filter=verified|trending|new and ?city=Chandigarh and ?q=hardware all correct",
+    "GET /api/businesses/{id} returns single business with products",
+    "GET /api/stories=8, /api/categories=8, /api/locations has Chandigarh/Mohali/Panchkula",
+    "GET /api/reviews?business_id=<Sharma Hardware> returns 4 reviews",
+    "GET /api/auth/me unauth -> 401; with Bearer test_session -> user dict",
+    "GET /api/nearby unauth -> {users:[],businesses:[]} 200",
+    "POST /api/location auth -> {ok:true}; GET /api/nearby?radius_km=5 returns seeded nearby user with distance_km field",
+    "POST /api/businesses/{id}/like without auth -> 401 Login required",
+    "Frontend: white bg (rgb(255,255,255)), .font-logo uses 'Caveat, Rye, cursive, serif'",
+    "Left sidebar nav items present (nav-home, nav-nearby, nav-explore, nav-categories, nav-market, nav-my-businesses, nav-bookmarks, nav-community, nav-messages, nav-profile)",
+    "Right sidebar: location-selector-btn, 8 cat-* chips, Quick Services 2x2 grid, Community Groups",
+    "Nearby view renders with DETECT MY LOCATION button",
+    "Community view renders (data-testid=community-view)",
+    "Filter chip data-testid=filter-trending clickable",
+    "Pressing '/' opens data-testid=search-modal",
+    "Messages badge in left sidebar absent when unauthenticated (not hardcoded '3' anymore)"
+  ],
+  "failed": [
+    {
+      "area": "Backend route ordering",
+      "issue": "GET /api/messages/unread-count is shadowed by GET /api/messages/{other_user_id} (declared first at line 457). Without auth returns 401 Login required (spec expected 200 {count:0}). With auth + 2 seeded unread messages returns [] (200) instead of {count:2}. Frontend Messages badge will NEVER display real unread count.",
+      "evidence": "curl GET /api/messages/unread-count (no auth) -> 401 {\"detail\":\"Login required\"}; (with Bearer) -> [] 200. server.py line 457 defines /messages/{other_user_id} before line 559 /messages/unread-count.",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Spec/test mismatch (informational)",
+      "issue": "Review request referenced data-testid='nav-requirements' but LeftSidebar uses key 'market' so actual testid is 'nav-market'. Add business sidebar button testid is 'sidebar-add-business-btn', not 'add-business-btn'.",
+      "evidence": "LeftSidebar.jsx key:'market'; line 66 data-testid='sidebar-add-business-btn'",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Fix route ordering in /app/backend/server.py: move @api_router.get('/messages/unread-count') definition ABOVE @api_router.get('/messages/{other_user_id}') (currently at line 457 vs 559). Otherwise the unread-count badge will never function.",
+    "Confirm spec testids vs implementation: 'nav-market' (Local Market) and 'sidebar-add-business-btn' are the correct testids; update QA spec or expose alias testid='nav-requirements' / 'add-business-btn' if external tests rely on them."
+  ],
+  "success_rate": {"backend": "92%", "frontend": "95%"},
+  "retest_needed": true,
+  "full_testing_deferred": true,
+  "notes": "MessagesView/BookmarksView/MyBusinessesView/ProfileView intentionally render <EmptyState/> when unauthenticated (no data-testid='*-view') — this is by design, not a bug. LoginGate behavior on Add Business not exercised because Add button uses testid sidebar-add-business-btn; safe to retest."
+}
