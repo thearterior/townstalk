@@ -1,0 +1,18 @@
+{
+  "summary": "Verified iteration_1 HIGH bug fix (route shadowing on /api/messages/unread-count). All 5 targeted checks PASS — unread-count is now reachable without auth (200 {count:0}), returns correct count with Bearer auth (count=2 with 2 seeded unread messages), and sibling endpoints /messages/threads and /messages/{other_user_id} still resolve correctly under the new route ordering. Frontend badge-messages renders with text '2' when unread>0 and is absent when unread=0.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/messages/unread-count without auth -> 200 {\"count\":0}",
+    "GET /api/messages/unread-count with Bearer token (2 unread seeded) -> 200 {\"count\":2}",
+    "GET /api/messages/{other_user_id} with auth -> 200 (returns 2 messages, route ordering intact)",
+    "GET /api/messages/threads with auth -> 200 (returns thread with last_message)",
+    "Frontend: with session_token cookie + 2 unread, [data-testid=badge-messages] is visible with text '2'",
+    "Frontend: with session_token cookie + 0 unread, [data-testid=badge-messages] is NOT rendered (count=0), nav-messages still visible"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Seeded user_test_1782724984187 + session test_session_1782724984187 + 2 messages in test_database for verification. Unrelated React hydration warning (button-in-button) observed in BusinessCard but does not affect the messages badge feature under test."
+}

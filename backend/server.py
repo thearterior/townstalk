@@ -430,6 +430,15 @@ async def create_req(body: RequirementCreate, request: Request, session_token: O
 
 
 # ============= Messages =============
+@api_router.get("/messages/unread-count")
+async def unread_count(request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
+    u = await get_current_user(request, session_token, authorization)
+    if not u:
+        return {"count": 0}
+    c = await db.messages.count_documents({"to_user_id": u["user_id"], "read": False})
+    return {"count": c}
+
+
 @api_router.get("/messages/threads")
 async def threads(request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
     u = await get_current_user(request, session_token, authorization)
