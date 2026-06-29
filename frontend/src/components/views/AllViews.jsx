@@ -51,7 +51,7 @@ export function MessagesView() {
               onClick={() => setActive(t.user)}
               className={`w-full text-left p-3 flex items-center gap-3 hover:bg-white transition-all ${active?.user_id === t.user.user_id ? "bg-white" : ""}`}
             >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center text-white text-sm font-bold">
+              <div className="w-10 h-10 rounded-full bg-[#dc2626] flex items-center justify-center text-white text-sm font-bold">
                 {(t.user.name?.[0] || "U").toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
@@ -68,7 +68,7 @@ export function MessagesView() {
         ) : (
           <>
             <div className="p-4 border-b border-black flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center text-white text-sm font-bold">{(active.name?.[0] || "U").toUpperCase()}</div>
+              <div className="w-9 h-9 rounded-full bg-[#dc2626] flex items-center justify-center text-white text-sm font-bold">{(active.name?.[0] || "U").toUpperCase()}</div>
               <div className="font-semibold">{active.name}</div>
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-2">
@@ -224,9 +224,9 @@ export function ProfileView() {
   if (!user) return <EmptyState icon={User} title="Sign in to view your profile" subtitle="Manage your account and listings." />;
   return (
     <div className="bg-[#fafafa] border border-black rounded-none overflow-hidden" data-testid="profile-view">
-      <div className="h-32 bg-gradient-to-br from-[#6366f1] via-[#ec4899] to-[#f59e0b]" />
+      <div className="h-32 bg-[#dc2626]" />
       <div className="p-6 -mt-12">
-        <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] border-4 border-[#1a1a1a] flex items-center justify-center text-white font-bold text-2xl">
+        <div className="w-20 h-20 rounded-full bg-[#dc2626] border-4 border-[#1a1a1a] flex items-center justify-center text-white font-bold text-2xl">
           {user.picture ? <img src={user.picture} className="w-20 h-20 rounded-full object-cover" alt="" /> : (user.name?.[0] || "U").toUpperCase()}
         </div>
         <h2 className="font-display text-2xl font-bold mt-3">{user.name}</h2>
@@ -267,7 +267,7 @@ function EmptyState({ icon: Icon, title, subtitle }) {
   const { login } = useAuth();
   return (
     <div className="bg-[#fafafa] border border-black rounded-none p-12 text-center">
-      <div className="w-16 h-16 mx-auto rounded-none bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center mb-4">
+      <div className="w-16 h-16 mx-auto rounded-none bg-[#dc2626] flex items-center justify-center mb-4">
         <Icon className="w-7 h-7 text-white" />
       </div>
       <h3 className="font-display text-xl font-bold">{title}</h3>

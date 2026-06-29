@@ -12,7 +12,7 @@ export default function MobileBottomNav({ onAdd, onSearch, onLogin, view, onNav 
       <button data-testid="mnav-explore" onClick={onSearch} className={cls("explore")}>
         <Compass className="w-5 h-5" strokeWidth={1.8} />Explore
       </button>
-      <button data-testid="mnav-add" onClick={onAdd} className="relative -mt-8 w-14 h-14 rounded-full bg-gradient-to-r from-[#dc2626] to-[#991b1b] flex items-center justify-center shadow-[0_0_24px_rgba(99,102,241,0.5)]">
+      <button data-testid="mnav-add" onClick={onAdd} className="relative -mt-8 w-14 h-14 rounded-full bg-gradient-to-r from-[#dc2626] to-[#991b1b] flex items-center justify-center ">
         <Plus className="w-6 h-6 text-white" strokeWidth={2.5} />
       </button>
       <button data-testid="mnav-community" onClick={() => onNav("community")} className={cls("community")}>

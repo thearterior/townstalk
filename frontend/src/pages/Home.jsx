@@ -81,8 +81,8 @@ export default function Home() {
       <main className="flex-1 max-w-[680px] mx-auto w-full pb-24 lg:pb-8 pt-6 px-4 sm:px-6 flex flex-col gap-6" data-testid="main-feed">
         <header className="flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center font-logo font-black text-white text-sm">TT</div>
-            <span className="font-logo text-xl font-black tracking-tight">Town&apos;s Talk</span>
+            <div className="w-9 h-9 bg-[#dc2626] flex items-center justify-center font-logo font-bold text-white text-base">+</div>
+            <span className="font-logo text-2xl text-[#0a0a0a]">Town&apos;s Talk</span>
           </div>
           <button
             data-testid="mobile-search-btn"

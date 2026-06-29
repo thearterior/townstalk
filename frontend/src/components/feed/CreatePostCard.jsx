@@ -5,7 +5,7 @@ export default function CreatePostCard({ onClick, onAdd }) {
   const { user } = useAuth();
   return (
     <div className="bg-[#fafafa] border border-black rounded-none p-4 flex items-center gap-3" data-testid="create-post-card">
-      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center text-white font-bold text-sm">
+      <div className="w-10 h-10 rounded-full bg-[#dc2626] flex items-center justify-center text-white font-bold text-sm">
         {user?.picture ? <img src={user.picture} alt="" className="w-10 h-10 rounded-full object-cover" /> : (user?.name?.[0] || "T").toUpperCase()}
       </div>
       <button

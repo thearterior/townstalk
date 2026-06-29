@@ -35,7 +35,7 @@ export default function LeftSidebar({ onAdd, onPost, onSearch, onLogin, onCatego
           <span className="text-white font-display font-black text-xl leading-none">+</span>
         </div>
         <div>
-          <div className="font-logo text-2xl text-[#0a0a0a] leading-none">Town&apos;s Talk</div>
+          <div className="font-logo text-3xl text-[#0a0a0a] leading-none">Town&apos;s Talk</div>
           <div className="text-[10px] text-[#737373] uppercase tracking-[0.2em] mt-1.5 font-bold">Tricity · Est. 2026</div>
         </div>
       </div>

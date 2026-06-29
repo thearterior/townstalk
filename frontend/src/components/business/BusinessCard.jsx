@@ -48,13 +48,13 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
     >
       {/* Header */}
       <div className="flex items-center gap-3 p-4">
-        <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#6366f1] flex items-center justify-center text-white font-display font-bold text-sm">
+        <div className="w-11 h-11 rounded-full bg-[#dc2626] flex items-center justify-center text-white font-display font-bold text-sm">
           {b.owner_initials}
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            <button onClick={onOpen} data-testid={`bizname-${b.id}`} className="font-semibold text-sm truncate hover:text-[#6366f1] transition-colors">{b.name}</button>
-            {b.verified && <BadgeCheck className="w-4 h-4 text-[#6366f1] flex-shrink-0" />}
+            <button onClick={onOpen} data-testid={`bizname-${b.id}`} className="font-semibold text-sm truncate hover:text-[#dc2626] transition-colors">{b.name}</button>
+            {b.verified && <BadgeCheck className="w-4 h-4 text-[#dc2626] flex-shrink-0" />}
           </div>
           <div className="flex items-center gap-2 mt-0.5">
             <span className="text-[10px] uppercase tracking-wider text-[#a1a1aa] font-semibold">{b.category}</span>
@@ -100,7 +100,7 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
 
       {/* Content */}
       <div className="p-4 pb-2">
-        <button onClick={onOpen} data-testid={`title-${b.id}`} className="text-left font-display text-lg font-bold hover:text-[#6366f1] transition-colors">{b.name}</button>
+        <button onClick={onOpen} data-testid={`title-${b.id}`} className="text-left font-display text-lg font-bold hover:text-[#dc2626] transition-colors">{b.name}</button>
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center gap-0.5">
             <Star className="w-3.5 h-3.5 fill-[#f59e0b] text-[#f59e0b]" />
@@ -110,14 +110,14 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
         </div>
         <p className="text-sm text-[#a1a1aa] mt-2 line-clamp-3 leading-relaxed">{b.description}</p>
 
-        <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#333333]">
+        <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t-2 border-black">
           <div className="flex items-center gap-2 text-xs text-[#a1a1aa]"><MapPin className="w-3.5 h-3.5 text-[#ec4899]" /><span className="truncate">{b.sector}, {b.city}</span></div>
           <div className="flex items-center gap-2 text-xs text-[#a1a1aa]"><Clock className="w-3.5 h-3.5 text-[#10b981]" /><span className="truncate">{b.timing}</span></div>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-around px-2 py-2 border-t border-[#333333] mt-2">
+      <div className="flex items-center justify-around px-2 py-2 border-t-2 border-black mt-2">
         <button data-testid={`like-${b.id}`} onClick={onLike} className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-[#1a1a1a] transition-all">
           <motion.div animate={likeBurst ? { scale: [1, 1.4, 1] } : { scale: 1 }} transition={{ duration: 0.4 }}>
             <Heart className={`w-4 h-4 ${liked ? "fill-[#ef4444] text-[#ef4444]" : "text-[#a1a1aa]"}`} />
@@ -140,7 +140,7 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
 
       {/* Products */}
       {b.products?.length > 0 && (
-        <div className="px-4 pb-4 pt-3 border-t border-[#333333]">
+        <div className="px-4 pb-4 pt-3 border-t-2 border-black">
           <div className="text-[10px] uppercase tracking-widest text-[#71717a] font-semibold mb-2">Featured Products</div>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
             {b.products.map((p, i) => (
