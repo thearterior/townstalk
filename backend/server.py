@@ -145,6 +145,23 @@ class MessageCreate(BaseModel):
     text: str
 
 
+class LocationUpdate(BaseModel):
+    lat: float
+    lng: float
+
+
+# ============= Geolocation =============
+import math
+
+def haversine_km(lat1, lng1, lat2, lng2):
+    R = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp/2)**2 + math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
+    return 2 * R * math.asin(math.sqrt(a))
+
+
 # ============= Auth Helpers =============
 async def get_current_user(
     request: Request,
@@ -505,6 +522,49 @@ async def download_file(path: str):
 
 
 # ============= Meta =============
+@api_router.post("/location")
+async def update_location(body: LocationUpdate, request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
+    u = await get_current_user(request, session_token, authorization)
+    if not u:
+        raise HTTPException(401, "Login required")
+    await db.users.update_one(
+        {"user_id": u["user_id"]},
+        {"$set": {"lat": body.lat, "lng": body.lng, "last_active": now_iso()}},
+    )
+    return {"ok": True}
+
+
+@api_router.get("/nearby")
+async def nearby(radius_km: float = 5.0, request: Request = None, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
+    u = await get_current_user(request, session_token, authorization)
+    if not u or "lat" not in u or "lng" not in u:
+        return {"users": [], "businesses": []}
+    lat, lng = u["lat"], u["lng"]
+    # Active in last 15 mins
+    cutoff = (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat()
+    users_docs = await db.users.find(
+        {"lat": {"$exists": True}, "last_active": {"$gte": cutoff}, "user_id": {"$ne": u["user_id"]}},
+        {"_id": 0, "user_id": 1, "name": 1, "picture": 1, "lat": 1, "lng": 1, "city": 1},
+    ).to_list(200)
+    nearby_users = []
+    for d in users_docs:
+        dist = haversine_km(lat, lng, d["lat"], d["lng"])
+        if dist <= radius_km:
+            d["distance_km"] = round(dist, 2)
+            nearby_users.append(d)
+    nearby_users.sort(key=lambda x: x["distance_km"])
+    return {"users": nearby_users, "my_location": {"lat": lat, "lng": lng}}
+
+
+@api_router.get("/messages/unread-count")
+async def unread_count(request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
+    u = await get_current_user(request, session_token, authorization)
+    if not u:
+        return {"count": 0}
+    c = await db.messages.count_documents({"to_user_id": u["user_id"], "read": False})
+    return {"count": c}
+
+
 @api_router.get("/stories")
 async def stories():
     return STORIES

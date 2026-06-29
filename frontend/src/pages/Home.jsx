@@ -16,6 +16,7 @@ import PostRequirementModal from "@/components/business/PostRequirementModal";
 import SearchModal from "@/components/layout/SearchModal";
 import LoginGate from "@/components/layout/LoginGate";
 import { MessagesView, BookmarksView, MyBusinessesView, RequirementsView, ProfileView, CommunityView } from "@/components/views/AllViews";
+import NearbyView from "@/components/views/NearbyView";
 
 export default function Home() {
   const { user } = useAuth();
@@ -66,7 +67,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f0f0f] text-white flex">
+    <div className="min-h-screen bg-white text-[#0a0a0a] flex swiss-grid-bg">
       <LeftSidebar
         onAdd={requireAuth(() => setShowAdd(true))}
         onPost={requireAuth(() => setShowPost(true))}
@@ -140,6 +141,8 @@ export default function Home() {
           <RequirementsView onPost={requireAuth(() => setShowPost(true))} />
         ) : view === "community" ? (
           <CommunityView />
+        ) : view === "nearby" ? (
+          <NearbyView />
         ) : view === "profile" ? (
           <ProfileView />
         ) : null}

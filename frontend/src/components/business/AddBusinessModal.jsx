@@ -64,21 +64,21 @@ export default function AddBusinessModal({ open, onClose, onCreated }) {
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95 }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-xl bg-[#1a1a1a] border border-[#333333] rounded-3xl overflow-hidden my-8"
+          className="w-full max-w-xl bg-[#fafafa] border border-black rounded-none overflow-hidden my-8"
           data-testid="add-business-modal"
         >
-          <div className="flex items-center justify-between p-6 border-b border-[#333333]">
+          <div className="flex items-center justify-between p-6 border-b border-black">
             <div>
               <h3 className="font-display text-2xl font-bold">List your business</h3>
-              <p className="text-xs text-[#71717a] mt-1">Step {step} of 4</p>
+              <p className="text-xs text-[#737373] mt-1">Step {step} of 4</p>
             </div>
-            <button data-testid="add-biz-close" onClick={onClose} className="w-9 h-9 rounded-full bg-[#242424] hover:bg-[#2a2a2a] flex items-center justify-center"><X className="w-4 h-4" /></button>
+            <button data-testid="add-biz-close" onClick={onClose} className="w-9 h-9 rounded-full bg-white hover:bg-[#f4f4f5] flex items-center justify-center"><X className="w-4 h-4" /></button>
           </div>
 
           {/* Progress */}
           <div className="px-6 pt-4">
-            <div className="h-1 bg-[#242424] rounded-full overflow-hidden">
-              <motion.div initial={false} animate={{ width: `${(step / 4) * 100}%` }} className="h-full bg-gradient-to-r from-[#6366f1] to-[#ec4899]" />
+            <div className="h-1 bg-white rounded-full overflow-hidden">
+              <motion.div initial={false} animate={{ width: `${(step / 4) * 100}%` }} className="h-full bg-gradient-to-r from-[#dc2626] to-[#991b1b]" />
             </div>
           </div>
 
@@ -132,8 +132,8 @@ export default function AddBusinessModal({ open, onClose, onCreated }) {
             {step === 4 && (
               <>
                 <Field label="Photos">
-                  <label data-testid="biz-photo-upload" className="block w-full p-6 border-2 border-dashed border-[#333333] rounded-xl hover:border-[#6366f1] cursor-pointer text-center">
-                    <Upload className="w-6 h-6 mx-auto mb-2 text-[#a1a1aa]" />
+                  <label data-testid="biz-photo-upload" className="block w-full p-6 border-2 border-dashed border-black rounded-none hover:border-[#dc2626] cursor-pointer text-center">
+                    <Upload className="w-6 h-6 mx-auto mb-2 text-[#525252]" />
                     <div className="text-sm font-semibold">{uploading ? "Uploading..." : "Tap to upload photo"}</div>
                     <input type="file" accept="image/*" onChange={onFile} className="hidden" />
                   </label>
@@ -145,27 +145,27 @@ export default function AddBusinessModal({ open, onClose, onCreated }) {
                 </Field>
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input data-testid="biz-terms" type="checkbox" checked={data.terms} onChange={(e) => setData({ ...data, terms: e.target.checked })} className="mt-1 accent-[#6366f1]" />
-                  <span className="text-xs text-[#a1a1aa]">I agree to the Terms of Service and confirm the information is accurate.</span>
+                  <span className="text-xs text-[#525252]">I agree to the Terms of Service and confirm the information is accurate.</span>
                 </label>
               </>
             )}
           </div>
 
-          <div className="px-6 py-4 border-t border-[#333333] flex justify-between">
+          <div className="px-6 py-4 border-t border-black flex justify-between">
             <button
               data-testid="biz-back-btn"
               onClick={() => setStep(Math.max(1, step - 1))}
               disabled={step === 1}
-              className="flex items-center gap-1 px-4 py-2 text-sm font-semibold text-[#a1a1aa] disabled:opacity-30 hover:text-white"
+              className="flex items-center gap-1 px-4 py-2 text-sm font-semibold text-[#525252] disabled:opacity-30 hover:text-white"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
             {step < 4 ? (
-              <button data-testid="biz-next-btn" onClick={next} className="flex items-center gap-1 px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#ec4899] text-sm font-semibold hover:opacity-90">
+              <button data-testid="biz-next-btn" onClick={next} className="flex items-center gap-1 px-5 py-2 rounded-none bg-gradient-to-r from-[#dc2626] to-[#991b1b] text-sm font-semibold hover:opacity-90">
                 Next <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
-              <button data-testid="biz-submit-btn" onClick={submit} className="flex items-center gap-1 px-5 py-2 rounded-xl bg-gradient-to-r from-[#10b981] to-[#06b6d4] text-black text-sm font-semibold hover:opacity-90">
+              <button data-testid="biz-submit-btn" onClick={submit} className="flex items-center gap-1 px-5 py-2 rounded-none bg-gradient-to-r from-[#10b981] to-[#06b6d4] text-black text-sm font-semibold hover:opacity-90">
                 <Check className="w-4 h-4" /> List Business
               </button>
             )}
@@ -180,7 +180,7 @@ export default function AddBusinessModal({ open, onClose, onCreated }) {
 function Field({ label, required, children }) {
   return (
     <div>
-      <label className="text-[11px] uppercase tracking-wider text-[#71717a] font-semibold">{label} {required && <span className="text-[#ef4444]">*</span>}</label>
+      <label className="text-[11px] uppercase tracking-wider text-[#737373] font-semibold">{label} {required && <span className="text-[#ef4444]">*</span>}</label>
       <div className="mt-1.5">{children}</div>
     </div>
   );

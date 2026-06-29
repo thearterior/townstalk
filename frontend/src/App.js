@@ -24,9 +24,9 @@ function App() {
           <AppRouter />
           <Toaster
             position="bottom-right"
-            theme="dark"
+            theme="light"
             toastOptions={{
-              style: { background: "#1a1a1a", border: "1px solid #333333", color: "white" },
+              style: { background: "#ffffff", border: "2px solid #000000", color: "#0a0a0a" },
             }}
           />
         </AuthProvider>

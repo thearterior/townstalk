@@ -28,22 +28,22 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
   }, []);
 
   return (
-    <aside className="w-[320px] sticky top-0 h-screen overflow-y-auto border-l border-[#333333] bg-[#0f0f0f] px-5 py-6 hidden xl:flex flex-col gap-6" data-testid="right-sidebar">
+    <aside className="w-[320px] sticky top-0 h-screen overflow-y-auto border-l-2 border-black bg-white px-5 py-6 hidden xl:flex flex-col gap-6" data-testid="right-sidebar">
       {/* Location selector */}
       <div>
-        <div className="text-[11px] text-[#71717a] uppercase tracking-widest mb-2 font-semibold">Showing results for</div>
+        <div className="text-[11px] text-[#737373] uppercase tracking-widest mb-2 font-semibold">Showing results for</div>
         <Popover>
           <PopoverTrigger asChild>
-            <button data-testid="location-selector-btn" className="w-full flex items-center justify-between p-3 bg-[#1a1a1a] border border-[#333333] hover:border-[#6366f1] rounded-xl transition-all">
+            <button data-testid="location-selector-btn" className="w-full flex items-center justify-between p-3 bg-[#fafafa] border border-black hover:border-[#dc2626] rounded-none transition-all">
               <span className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#ec4899]" />
                 <span className="font-semibold">{city === "all" ? "All Tricity" : city}</span>
               </span>
-              <ChevronDown className="w-4 h-4 text-[#71717a]" />
+              <ChevronDown className="w-4 h-4 text-[#737373]" />
             </button>
           </PopoverTrigger>
-          <PopoverContent className="w-[280px] bg-[#1a1a1a] border-[#333333] text-white">
-            <button data-testid="loc-all" onClick={() => onCityChange("all")} className={`w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-[#2a2a2a] ${city === "all" ? "bg-[#2a2a2a]" : ""}`}>
+          <PopoverContent className="w-[280px] bg-[#fafafa] border-black text-white">
+            <button data-testid="loc-all" onClick={() => onCityChange("all")} className={`w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-[#f4f4f5] ${city === "all" ? "bg-[#f4f4f5]" : ""}`}>
               All Tricity
             </button>
             {Object.entries(locations).map(([cityName, sectors]) => (
@@ -51,13 +51,13 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
                 <button
                   data-testid={`loc-${cityName.toLowerCase()}`}
                   onClick={() => onCityChange(cityName)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-[#2a2a2a] ${city === cityName ? "text-[#6366f1]" : ""}`}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-[#f4f4f5] ${city === cityName ? "text-[#dc2626]" : ""}`}
                 >
                   {cityName}
                 </button>
                 <div className="flex flex-wrap gap-1 px-3 mt-1">
                   {sectors.map((s) => (
-                    <span key={s} className="text-[10px] px-2 py-1 rounded-full bg-[#0f0f0f] border border-[#333333] text-[#a1a1aa]">{s}</span>
+                    <span key={s} className="text-[10px] px-2 py-1 rounded-full bg-white border border-black text-[#525252]">{s}</span>
                   ))}
                 </div>
               </div>
@@ -68,7 +68,7 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
 
       {/* Popular categories */}
       <div>
-        <div className="text-[11px] text-[#71717a] uppercase tracking-widest mb-3 font-semibold">Popular Categories</div>
+        <div className="text-[11px] text-[#737373] uppercase tracking-widest mb-3 font-semibold">Popular Categories</div>
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => {
             const Icon = ICONS[c.icon] || Wrench;
@@ -77,7 +77,7 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
                 key={c.name}
                 data-testid={`cat-${c.name.toLowerCase().replace(/\s+/g, "-")}`}
                 onClick={() => onCategoryClick(c.name)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1a1a1a] border border-[#333333] hover:border-[#6366f1] text-xs font-medium transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fafafa] border border-black hover:border-[#dc2626] text-xs font-medium transition-all"
               >
                 <Icon className="w-3.5 h-3.5 text-[#f59e0b]" />
                 {c.name}
@@ -89,12 +89,12 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
 
       {/* Quick Services */}
       <div>
-        <div className="text-[11px] text-[#71717a] uppercase tracking-widest mb-3 font-semibold">Quick Services</div>
+        <div className="text-[11px] text-[#737373] uppercase tracking-widest mb-3 font-semibold">Quick Services</div>
         <div className="grid grid-cols-2 gap-2">
           {QUICK_SERVICES.map((s) => {
             const Icon = s.icon;
             return (
-              <button key={s.label} data-testid={`qs-${s.label.toLowerCase().replace(/\s+/g, "-")}`} className="p-3 rounded-xl bg-[#1a1a1a] border border-[#333333] hover:border-[#6366f1] transition-all text-left">
+              <button key={s.label} data-testid={`qs-${s.label.toLowerCase().replace(/\s+/g, "-")}`} className="p-3 rounded-none bg-[#fafafa] border border-black hover:border-[#dc2626] transition-all text-left">
                 <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${s.color} flex items-center justify-center mb-2`}>
                   <Icon className="w-4 h-4 text-white" strokeWidth={2} />
                 </div>
@@ -107,24 +107,24 @@ export default function RightSidebar({ city, onCityChange, onCategoryClick }) {
 
       {/* Community Groups */}
       <div>
-        <div className="text-[11px] text-[#71717a] uppercase tracking-widest mb-3 font-semibold">Community Groups</div>
+        <div className="text-[11px] text-[#737373] uppercase tracking-widest mb-3 font-semibold">Community Groups</div>
         <div className="flex flex-col gap-2">
           {GROUPS.map((g) => (
-            <div key={g.name} className="flex items-center gap-3 p-2.5 rounded-xl bg-[#1a1a1a] border border-[#333333] hover:bg-[#2a2a2a] cursor-pointer transition-all">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#6366f1] to-[#ec4899] flex items-center justify-center">
+            <div key={g.name} className="flex items-center gap-3 p-2.5 rounded-none bg-[#fafafa] border border-black hover:bg-[#f4f4f5] cursor-pointer transition-all">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#dc2626] to-[#991b1b] flex items-center justify-center">
                 <Users className="w-4 h-4 text-white" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-semibold truncate">{g.name}</div>
-                <div className="text-[11px] text-[#71717a]">{g.members} members</div>
+                <div className="text-[11px] text-[#737373]">{g.members} members</div>
               </div>
-              {g.badge > 0 && <span className="text-[10px] bg-[#ec4899] text-white px-1.5 py-0.5 rounded-full font-bold">{g.badge}</span>}
+              {g.badge > 0 && <span className="text-[10px] bg-[#dc2626] text-white px-1.5 py-0.5 rounded-full font-bold">{g.badge}</span>}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="text-[10px] text-[#71717a] text-center pt-4 border-t border-[#333333]">
+      <div className="text-[10px] text-[#737373] text-center pt-4 border-t border-black">
         © Town&apos;s Talk · Tricity 2026
       </div>
     </aside>

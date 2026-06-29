@@ -15,7 +15,7 @@ export default function FilterChips({ active, onChange, category, onClearCategor
         <button
           data-testid="active-category-chip"
           onClick={onClearCategory}
-          className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#6366f1] text-white text-xs font-semibold"
+          className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#dc2626] text-white text-xs font-semibold"
         >
           {category} <X className="w-3 h-3" />
         </button>
@@ -28,7 +28,7 @@ export default function FilterChips({ active, onChange, category, onClearCategor
             key={f.key}
             data-testid={`filter-${f.key}`}
             onClick={() => onChange(f.key)}
-            className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${isActive ? "bg-white text-black border-white" : "bg-[#1a1a1a] text-[#a1a1aa] border-[#333333] hover:border-[#6366f1] hover:text-white"}`}
+            className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${isActive ? "bg-white text-black border-white" : "bg-[#fafafa] text-[#525252] border-black hover:border-[#dc2626] hover:text-white"}`}
           >
             <Icon className="w-3.5 h-3.5" style={{ color: isActive ? f.color : undefined }} />
             {f.label}

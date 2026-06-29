@@ -11,10 +11,10 @@ export default function StoriesBar({ onSelect }) {
     <div className="relative" data-testid="stories-bar">
       <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         <button data-testid="story-create" className="flex-shrink-0 flex flex-col items-center gap-1.5">
-          <div className="w-[68px] h-[68px] rounded-full border-2 border-dashed border-[#333333] flex items-center justify-center bg-[#1a1a1a]">
-            <Plus className="w-6 h-6 text-[#a1a1aa]" />
+          <div className="w-[68px] h-[68px] rounded-full border-2 border-dashed border-black flex items-center justify-center bg-[#fafafa]">
+            <Plus className="w-6 h-6 text-[#525252]" />
           </div>
-          <span className="text-[11px] text-[#a1a1aa]">Your Story</span>
+          <span className="text-[11px] text-[#525252]">Your Story</span>
         </button>
         {stories.map((s) => {
           const Icon = ICONS[s.icon] || Wrench;
@@ -26,7 +26,7 @@ export default function StoriesBar({ onSelect }) {
               className="flex-shrink-0 flex flex-col items-center gap-1.5 group"
             >
               <div className="story-ring p-[2.5px] rounded-full transition-transform group-hover:scale-105">
-                <div className="w-[64px] h-[64px] rounded-full bg-[#0f0f0f] p-[3px]">
+                <div className="w-[64px] h-[64px] rounded-full bg-white p-[3px]">
                   <div
                     className="w-full h-full rounded-full flex items-center justify-center"
                     style={{ background: `radial-gradient(circle at 30% 30%, ${s.color}40, ${s.color}10)` }}

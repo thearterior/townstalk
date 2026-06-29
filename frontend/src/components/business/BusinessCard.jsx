@@ -44,7 +44,7 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
   return (
     <article
       data-testid={`business-card-${b.id}`}
-      className="bg-[#242424] border border-[#333333] rounded-2xl overflow-hidden group hover:border-[#6366f1]/50 hover:bg-[#2a2a2a] transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_8px_40px_rgba(99,102,241,0.15)]"
+      className="bg-white border-2 border-black overflow-hidden group hover:border-[#dc2626] transition-all duration-200 shadow-none hover:shadow-[8px_8px_0_#dc2626]"
     >
       {/* Header */}
       <div className="flex items-center gap-3 p-4">
