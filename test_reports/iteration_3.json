@@ -1,0 +1,23 @@
+{
+  "summary": "Verified iteration 3 fixes: (1) POST /messages/{other_user_id}/read endpoint with 401/auth checks and ownership rules. (2) BusinessCard no longer emits nested-button React warning; image click, Enter key still open detail modal. (3) MessagesView auto-calls POST /messages/{id}/read when a thread is selected, and unread-count returns 0 immediately after.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "POST /api/messages/other_test/read WITHOUT auth returns 401 {\"detail\":\"Login required\"}",
+    "POST /api/messages/other_test/read WITH auth returns {\"marked\":2} and updates 2 unread messages to read=true",
+    "GET /api/messages/unread-count returns {\"count\":0} after read call",
+    "Endpoint only marks messages where from_user_id=other AND to_user_id=me: msg_c (from me->other) and msg_d (to stranger) remained read=false",
+    "Frontend console: 0 validateDOMNesting / button-in-button warnings on home feed",
+    "BusinessCard image div[role=button] click opens biz-detail-modal",
+    "Keyboard Enter on focused image opens biz-detail-modal",
+    "Pagination dot buttons present (2 dots found on multi-image card)",
+    "MessagesView: clicking thread fires POST /api/messages/other_test/read (verified via network log)",
+    "After thread click, GET /api/messages/unread-count returns {count:0}",
+    "Sidebar unread badge refreshes every 15s via setInterval polling (LeftSidebar.jsx L28)"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Sidebar badge does not update instantly after mark-read (polls every 15s). This is by design given existing polling logic; not flagged as a bug. GET /messages/threads only returns counterparts that exist in users collection — expected behavior; test seeded an 'other_test' user doc to make thread appear in UI."
+}

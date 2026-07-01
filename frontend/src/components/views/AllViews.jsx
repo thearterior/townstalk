@@ -22,6 +22,8 @@ export function MessagesView() {
   useEffect(() => {
     if (!active) return;
     api.get(`/messages/${active.user_id}`).then((r) => setMsgs(r.data)).catch(() => {});
+    // Mark conversation as read
+    api.post(`/messages/${active.user_id}/read`).catch(() => {});
   }, [active]);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs]);

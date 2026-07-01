@@ -68,7 +68,13 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
       </div>
 
       {/* Image */}
-      <button onClick={onOpen} className="relative w-full block aspect-[16/10] overflow-hidden bg-[#0f0f0f]">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={onOpen}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
+        className="relative w-full block aspect-[16/10] overflow-hidden bg-[#fafafa] cursor-pointer"
+      >
         <img
           src={b.images?.[activeImg]}
           alt={b.name}
@@ -76,12 +82,12 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute top-3 left-3 flex gap-1.5">
-          {b.featured && <span className="text-[10px] font-bold uppercase tracking-widest bg-[#f59e0b] text-black px-2 py-1 rounded-full">Featured</span>}
-          {b.trending && <span className="text-[10px] font-bold uppercase tracking-widest bg-[#ec4899] text-white px-2 py-1 rounded-full">Trending</span>}
-          {b.is_new && <span className="text-[10px] font-bold uppercase tracking-widest bg-[#10b981] text-black px-2 py-1 rounded-full">New</span>}
+          {b.featured && <span className="text-[10px] font-bold uppercase tracking-widest bg-[#dc2626] text-white px-2 py-1">Featured</span>}
+          {b.trending && <span className="text-[10px] font-bold uppercase tracking-widest bg-black text-white px-2 py-1">Trending</span>}
+          {b.is_new && <span className="text-[10px] font-bold uppercase tracking-widest bg-white text-black border border-black px-2 py-1">New</span>}
         </div>
         {b.images?.length > 1 && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-full text-[11px] font-medium">
+          <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/70 backdrop-blur-sm px-2 py-1 text-[11px] font-medium text-white">
             <ImageIcon className="w-3 h-3" /> {activeImg + 1}/{b.images.length}
           </div>
         )}
@@ -90,13 +96,14 @@ export default function BusinessCard({ business, onOpen, requireAuth }) {
             {b.images.map((_, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); setActiveImg(i); }}
-                className={`h-1.5 rounded-full transition-all ${i === activeImg ? "w-6 bg-white" : "w-1.5 bg-white/40"}`}
+                className={`h-1.5 transition-all ${i === activeImg ? "w-6 bg-white" : "w-1.5 bg-white/40"}`}
               />
             ))}
           </div>
         )}
-      </button>
+      </div>
 
       {/* Content */}
       <div className="p-4 pb-2">

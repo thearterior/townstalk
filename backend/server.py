@@ -463,6 +463,18 @@ async def threads(request: Request, session_token: Optional[str] = Cookie(None),
     return threads
 
 
+@api_router.post("/messages/{other_user_id}/read")
+async def mark_read(other_user_id: str, request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
+    u = await get_current_user(request, session_token, authorization)
+    if not u:
+        raise HTTPException(401, "Login required")
+    result = await db.messages.update_many(
+        {"from_user_id": other_user_id, "to_user_id": u["user_id"], "read": False},
+        {"$set": {"read": True}},
+    )
+    return {"marked": result.modified_count}
+
+
 @api_router.get("/messages/{other_user_id}")
 async def get_messages(other_user_id: str, request: Request, session_token: Optional[str] = Cookie(None), authorization: Optional[str] = Header(None)):
     u = await get_current_user(request, session_token, authorization)
